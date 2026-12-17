@@ -1,0 +1,28 @@
+﻿<Window
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:XamDataChart_CategoryXAxis"
+        xmlns:ig="http://schemas.infragistics.com/xaml" x:Class="XamDataChart_CategoryXAxis.MainWindow"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="600" Width="900">
+    <Grid>
+        <ig:XamDataChart x:Name="xamDataChart1" Height="340" Width="460">
+            <ig:XamDataChart.Axes>
+                <ig:CategoryXAxis x:Name="xAxis" ItemsSource="{Binding ChartDataSource}" Label="{}{Label}" Interval="1">
+                </ig:CategoryXAxis>
+                <ig:NumericYAxis x:Name="yAxis" >
+                </ig:NumericYAxis>
+            </ig:XamDataChart.Axes>
+            <ig:XamDataChart.Series>
+                <ig:ColumnSeries XAxis="{Binding ElementName=xAxis}" 
+                                 YAxis="{Binding ElementName=yAxis}" 
+                                 ItemsSource="{Binding ChartDataSource}" 
+                                 ValueMemberPath="Value">
+                </ig:ColumnSeries>
+            </ig:XamDataChart.Series>
+        </ig:XamDataChart>
+
+    </Grid>
+</Window>
